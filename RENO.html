@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Estructura</title>
+</head>
+<body>
+    <canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+    <!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+    import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x27CFF5);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(0, 4, 15);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    var gridHelper = new THREE . GridHelper(50,50);
+    scene. add (gridHelper);
+
+    var gridHelper = new THREE.PolarGridHelper (20, 16, 20, 64);
+    //scene.add (gridhelper);
+
+    var gridHelper = new THREE.AxesHelper (0);
+    scene.add (gridHelper);
+     var light1= new THREE.DirectionalLight(0xFFFFFF,0.8);
+     light1.position.set(50,50,50);
+     scene.add(light1);
+
+     // Espacio para colocar los objetos
+
+// =================== RENO ESTÉTICO 2.0 ===================
+var reno = new THREE.Group();
+
+// Materiales
+var marron = new THREE.MeshStandardMaterial({ color: 0x7a4b27 });
+var marronOsc = new THREE.MeshStandardMaterial({ color: 0x5b381f });
+var crema = new THREE.MeshStandardMaterial({ color: 0xd8b58a });
+var negro = new THREE.MeshStandardMaterial({ color: 0x111111 });
+var rojo = new THREE.MeshStandardMaterial({ color: 0xff2e2e });
+
+// ====== CUERPO ======
+var cuerpo = new THREE.Mesh(
+    new THREE.BoxGeometry(5, 2, 2),
+    marron
+);
+cuerpo.position.set(0, 6, 0);
+reno.add(cuerpo);
+
+// ====== PECHO ======
+var pecho = new THREE.Mesh(
+    new THREE.BoxGeometry(2.5, 1.3, 1.7),
+    crema
+);
+pecho.position.set(1.3, 5.9, 0);
+reno.add(pecho);
+
+// ====== CUELLO ======
+var cuello = new THREE.Mesh(
+    new THREE.BoxGeometry(1.6, 1.8, 1.4),
+    marron
+);
+cuello.position.set(2.8, 7, 0);
+reno.add(cuello);
+
+// ====== CABEZA ======
+var cabeza = new THREE.Mesh(
+    new THREE.BoxGeometry(2.2, 1.6, 1.5),
+    marron
+);
+cabeza.position.set(4, 7.8, 0);
+reno.add(cabeza);
+
+// ====== HOCICO ======
+var hocico = new THREE.Mesh(
+    new THREE.BoxGeometry(0.9, 0.9, 0.9),
+    marronOsc
+);
+hocico.position.set(4.9, 7.55, 0);
+reno.add(hocico);
+
+// ====== NARIZ ROJA ======
+var nariz = new THREE.Mesh(
+    new THREE.SphereGeometry(0.35, 12, 12),
+    rojo
+);
+nariz.position.set(5.4, 7.55, 0);
+reno.add(nariz);
+
+// ====== OJOS GRANDES ======
+var ojo1 = new THREE.Mesh(
+    new THREE.SphereGeometry(0.18, 8, 8),
+    negro
+);
+ojo1.position.set(4.35, 8.05, 0.45);
+reno.add(ojo1);
+
+var ojo2 = new THREE.Mesh(
+    new THREE.SphereGeometry(0.18, 8, 8),
+    negro
+);
+ojo2.position.set(4.35, 8.05, -0.45);
+reno.add(ojo2);
+
+// ====== OREJAS ======
+var oreja1 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.4, 0.7, 0.25),
+    marron
+);
+oreja1.position.set(3.6, 8.4, 0.7);
+reno.add(oreja1);
+
+var oreja2 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.4, 0.7, 0.25),
+    marron
+);
+oreja2.position.set(3.6, 8.4, -0.7);
+reno.add(oreja2);
+
+// ====== COLA ======
+var cola = new THREE.Mesh(
+    new THREE.BoxGeometry(0.6, 0.6, 0.6),
+    marronOsc
+);
+cola.position.set(-2.7, 6.8, 0);
+reno.add(cola);
+
+// ====== PATAS MÁS ESTÉTICAS ======
+var pata1 = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.22, 2.8, 8),
+    marronOsc
+);
+pata1.position.set(-1.3, 4.6, 0.7);
+reno.add(pata1);
+
+var pata2 = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.22, 2.8, 8),
+    marronOsc
+);
+pata2.position.set(1.3, 4.6, 0.7);
+reno.add(pata2);
+
+var pata3 = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.22, 2.8, 8),
+    marronOsc
+);
+pata3.position.set(-1.3, 4.6, -0.7);
+reno.add(pata3);
+
+var pata4 = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.22, 2.8, 8),
+    marronOsc
+);
+pata4.position.set(1.3, 4.6, -0.7);
+reno.add(pata4);
+
+// ====== ASTAS MÁS BONITAS ======
+
+// Asta izquierda base
+var astaI1 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.25, 1.4, 0.25),
+    marronOsc
+);
+astaI1.position.set(3.8, 9, -0.4);
+reno.add(astaI1);
+
+// Ramas
+var astaI2 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 0.9, 0.18),
+    marronOsc
+);
+astaI2.position.set(4.2, 9.6, -0.8);
+reno.add(astaI2);
+
+var astaI3 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 0.7, 0.18),
+    marronOsc
+);
+astaI3.position.set(3.4, 9.8, -0.55);
+reno.add(astaI3);
+
+// Asta derecha base
+var astaD1 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.25, 1.4, 0.25),
+    marronOsc
+);
+astaD1.position.set(3.8, 9, 0.4);
+reno.add(astaD1);
+
+// Ramas
+var astaD2 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 0.9, 0.18),
+    marronOsc
+);
+astaD2.position.set(4.2, 9.6, 0.8);
+reno.add(astaD2);
+
+var astaD3 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 0.7, 0.18),
+    marronOsc
+);
+astaD3.position.set(3.4, 9.8, 0.55);
+reno.add(astaD3);
+
+// ====== POSICIÓN FINAL ======
+reno.position.set(12, 2, 6);
+
+// Añadir a la escena
+scene.add(reno);
+
+
+
+
+
+
+
+
+
+     //🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+
+</script>
+</body>
+</html>

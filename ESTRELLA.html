@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Estructura</title>
+</head>
+<body>
+    <canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+    <!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+    import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x27CFF5);
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(0, 4, 15);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    var gridHelper = new THREE . GridHelper(50,50);
+    scene. add (gridHelper);
+
+    var gridHelper = new THREE.PolarGridHelper (20, 16, 20, 64);
+    //scene.add (gridhelper);
+
+    var gridHelper = new THREE.AxesHelper (0);
+    scene.add (gridHelper);
+     var light1= new THREE.DirectionalLight(0xFFFFFF,0.8);
+     light1.position.set(50,50,50);
+     scene.add(light1);
+
+     // Espacio para colocar los objetos
+
+// ===============================
+//    ESTRELLA NAVIDEÑA DE CONOS
+// ===============================
+
+var grupoEstrella = new THREE.Group();
+
+// MATERIAL DORADO
+var matEstrella = new THREE.MeshLambertMaterial({ color: 0xffdd33 });
+
+// ---- CONO ARRIBA ----
+var puntaArriba = new THREE.Mesh(
+    new THREE.ConeGeometry(0.7, 3, 6),
+    matEstrella
+);
+puntaArriba.position.set(0, 4, 0);
+grupoEstrella.add(puntaArriba);
+
+// ---- CONO ABAJO ----
+var puntaAbajo = new THREE.Mesh(
+    new THREE.ConeGeometry(0.7, 3, 6),
+    matEstrella
+);
+puntaAbajo.rotation.x = 3.14;
+puntaAbajo.position.set(0, -4, 0);
+grupoEstrella.add(puntaAbajo);
+
+// ---- CONO DER ----
+var puntaDerecha = new THREE.Mesh(
+    new THREE.ConeGeometry(0.7, 3, 6),
+    matEstrella
+);
+puntaDerecha.rotation.z = -1.57;
+puntaDerecha.position.set(4, 0, 0);
+grupoEstrella.add(puntaDerecha);
+
+// ---- CONO IZQ ----
+var puntaIzquierda = new THREE.Mesh(
+    new THREE.ConeGeometry(0.7, 3, 6),
+    matEstrella
+);
+puntaIzquierda.rotation.z = 1.57;
+puntaIzquierda.position.set(-4, 0, 0);
+grupoEstrella.add(puntaIzquierda);
+
+// ---- DIAGONAL SUP DER ----
+var puntaSD = new THREE.Mesh(
+    new THREE.ConeGeometry(0.6, 2.4, 6),
+    matEstrella
+);
+puntaSD.rotation.z = -0.75;
+puntaSD.rotation.x = -0.6;
+puntaSD.position.set(2.8, 2.8, 0);
+grupoEstrella.add(puntaSD);
+
+// ---- DIAGONAL SUP IZQ ----
+var puntaSI = new THREE.Mesh(
+    new THREE.ConeGeometry(0.6, 2.4, 6),
+    matEstrella
+);
+puntaSI.rotation.z = 0.75;
+puntaSI.rotation.x = -0.6;
+puntaSI.position.set(-2.8, 2.8, 0);
+grupoEstrella.add(puntaSI);
+
+// ---- DIAGONAL INF DER ----
+var puntaID = new THREE.Mesh(
+    new THREE.ConeGeometry(0.6, 2.4, 6),
+    matEstrella
+);
+puntaID.rotation.z = -2.4;
+puntaID.rotation.x = -0.6;
+puntaID.position.set(2.8, -2.8, 0);
+grupoEstrella.add(puntaID);
+
+// ---- DIAGONAL INF IZQ ----
+var puntaII = new THREE.Mesh(
+    new THREE.ConeGeometry(0.6, 2.4, 6),
+    matEstrella
+);
+puntaII.rotation.z = 2.4;
+puntaII.rotation.x = -0.6;
+puntaII.position.set(-2.8, -2.8, 0);
+grupoEstrella.add(puntaII);
+
+// ---- CORES CENTRAL ----
+var centro = new THREE.Mesh(
+    new THREE.ConeGeometry(1.1, 1.8, 8),
+    matEstrella
+);
+centro.rotation.x = 1.57;
+centro.position.set(0, 0, 0);
+grupoEstrella.add(centro);
+
+// ----- POSICIÓN FINAL -----
+grupoEstrella.position.set(0, 25, 0);
+grupoEstrella.scale.set(1.5, 1.5, 1.5);
+
+scene.add(grupoEstrella);
+
+
+
+
+
+
+
+
+
+     //🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+
+    //🪄🪄 Animación - 
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+
+</script>
+</body>
+</html>

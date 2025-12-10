@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Escenario_Principal_ WebXR</title>
+    <link rel="icon" type="image/jpg" href="./image/icono1.jpg"/>
+</head>
+<body>
+   
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+ 
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+
+ <script type="importmap">
+      { 
+      "imports":{ 
+      "three": "./js/three.module.js", 
+      "three/VRButton": "./js/VRButton.js" 
+      } 
+
+    }
+
+</script>
+
+<script type="module">
+//🗃️🗃️ Mandar llamar a la librería
+   //---------------------------------------------------------------------Manda a llamar librerias - Scrips 
+
+import * as THREE from 'three';  
+import { VRButton } from 'three/VRButton'; 
+//   import {OrbitControls} from 'three/OrbitControls'; 
+//  console.log(OrbitControls); 
+     
+
+//texto de letras
+    import{TextGeometry} from "./js/TextGeometry.js";
+    import{FontLoader} from "./js/FontLoader.js"; 
+
+//declarar objetos agregados 
+    import caja from"./objetos/caja.js"
+    import esfera from"./objetos/esfera.js"
+    import oso from"./objetos/oso.js"
+    import chime from"./objetos/chime.js"
+    import arbol from"./objetos/arbol.js"
+    import aldea from"./objetos/aldea.js"
+    import faro from"./objetos/faro.js"
+    import trineo from"./objetos/trineo.js"
+    import caminos from"./objetos/caminos.js"
+    import pista from"./objetos/pista.js"
+    import faroles from"./objetos/faroles.js"
+    import mnieve from"./objetos/mnieve.js"
+    import casas from"./objetos/casas.js"
+    import arboles from"./objetos/arboles.js"
+    import luna from"./objetos/luna.js"
+    import muneco from"./objetos/muneco.js"
+    import rueda from"./objetos/rueda.js"
+    import cafe from"./objetos/cafe.js"
+    import enganche from"./objetos/enganche.js"
+    import reno from"./objetos/reno.js"
+    import santa from"./objetos/santa.js"
+    import esfera2 from"./objetos/esfera2.js"
+    import arbol2 from"./objetos/arbol2.js"
+    import estrella from"./objetos/estrella.js"
+    import banca from"./objetos/banca.js"
+    import tren from"./objetos/tren.js"
+    import gorro from"./objetos/gorro.js"
+    import cascanueces from"./objetos/cascanueces.js"
+    import gengibre from"./objetos/gengibre.js"
+    import duende from"./objetos/duende.js"
+    import casaa from"./objetos/casaa.js"
+
+ 
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x9EEBFF); //COLOR DE FONDO
+ 
+    // Renderer - Realiza una conexión entre el código y el canvas 
+var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x8FDBFF);
+///////////////////////////////////////////////////////////// Añadir estas Dos lineas 
+renderer.xr.setReferenceSpaceType( 'local' );
+/////////////////////////////////////////// Para habilitar el VR 
+document.body.appendChild( renderer.domElement );
+///////////////////////////////////////// Añadir estas Dos lineas 
+document.body.appendChild( VRButton.createButton( renderer ) );
+/////////////////////////// PAra habilitar el boton en el navegador
+
+
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+ 
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+   
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    //  camera.position.set(0, 4, -25); 
+camera.position.set(0, 80, 150); 
+// Añadiendo los OrbitControls 
+// var controls = new OrbitControls(camera, renderer.domElement); 
+// controls.enableDamping = true; 
+// controls.dampingFactor = 0.05;
+ //Settings de la cámara
+
+
+//Codigo agregado para ajuste automatico de canvas______________________________________________________________
+        
+    
+        // Evento para redimensionar el canvas
+        //Sizes: Objeto donde se toman los tamaños interiores 'inner' de la ventana.
+        const sizes = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+        };
+        // Tomando el 'canvas' mediante el id 'myCanvas' del HTML para cambiar sus dimensiones
+        const canvas = document.getElementById('myCanvas');
+        // Evento que se ejecutará al redimensionar 'resize' nuestra ventana
+        window.addEventListener('resize', () => {
+        // Actualizando los valores del objeto 'sizes' con las medidas internas de la ventana
+        sizes.width = window.innerWidth;
+        sizes.height = window.innerHeight;
+        // Actualización de los valores en la cámara como la relación-aspecto y la
+        //matriz de proyección.
+        camera.aspect = sizes.width / sizes.height;
+        camera.updateProjectionMatrix();
+        // Aplicando al render el nuevo tamaño del 'viewport'
+        renderer.setSize(sizes.width, sizes.height);
+        });
+ //termina el código agregado de canvas_________________________________________________________________________
+    
+ 
+    
+
+
+            // Luz
+      var light = new THREE.DirectionalLight(0xffffff, 1);
+      light.position.set(5, 10, 5);
+      light.castShadow = true;
+      scene.add(light);
+      var ambient = new THREE.AmbientLight(0xffffff, 0.4);
+      scene.add(ambient);
+
+//  comienza codigo Espacio para colocar los objetos
+    //3d box base
+    var geometry1 = new THREE.BoxGeometry(700, 0.5, 700);
+    var material01 = new THREE.MeshLambertMaterial({
+        color: 0xFFFFFF
+    });  
+    var mesh01 = new THREE.Mesh(geometry1, material01);
+    mesh01.position.set(0, 0, 0);
+    scene.add(mesh01);
+  mesh01.receiveShadow= true;
+
+  //// CRUZ CENTRAL QUE SIRVE DE GUIA
+        var geometryx = new THREE.BoxGeometry(.0075, .05, .075);
+        var materialx = new THREE.MeshNormalMaterial({side:THREE.DoubleSide});
+        var meshx = new THREE.Mesh(geometryx, materialx);
+        meshx.position.set(0,0,-1);
+        var geometryx2 = new THREE.BoxGeometry(.05, .0075, .075);
+        var meshx2 = new THREE.Mesh(geometryx2, materialx);
+        meshx2.position.set(0, 0, -1);
+        scene.add( camera );
+        camera.add( meshx, meshx2 );
+    
+    /*
+    var texture1 = new THREE.TextureLoader().load("./image/n1.jpg");
+    var material01= new THREE.MeshLambertMaterial({map:texture1});
+    
+  */
+    //mesh01.receiveShadow= true;
+ 
+  //____________Comienza codigo Escenario Navideño____________________________________________
+   //________________rueda______________________
+   var escenario1= rueda({x:0,y:0,z:0});
+   scene.add(escenario1);
+
+   escenario1.position.set(0, 35, -320);
+   escenario1.scale.set(4,4,4);
+
+   escenario1.receiveShadow= true;
+
+
+
+   //________________camino individual cafe______________________
+   var escenario2= cafe({x:0,y:0,z:0});
+   scene.add(escenario2);
+
+   escenario2.position.set(-215, 0, 0);
+   escenario2.scale.set(4,4,4);
+
+   escenario2.receiveShadow= true;
+
+   //________________camino individual cafe 2______________________
+   var escenario2= cafe({x:0,y:0,z:0});
+   scene.add(escenario2);
+
+   escenario2.position.set(215, 0, 0);
+   escenario2.scale.set(4,4,4);
+
+   escenario2.receiveShadow= true;
+
+   //________________camino individual cafe 3______________________
+   var escenario3= cafe({x:0,y:0,z:0});
+   scene.add(escenario3);
+
+   escenario3.position.set(0, 0, 210);
+   escenario3.scale.set(4,4,4);
+   escenario3.rotation.set(0, 1.57, 0);
+   escenario3.receiveShadow= true;
+
+   //________________camino individual cafe 4______________________
+   var escenario3= cafe({x:0,y:0,z:0});
+   scene.add(escenario3);
+
+   escenario3.position.set(0, 0, -210);
+   escenario3.scale.set(4,4,4);
+   escenario3.rotation.set(0, 1.57, 0);
+   escenario3.receiveShadow= true;
+  
+   //________________camino individual cafe horizontal 5______________________
+   var escenario2= cafe({x:0,y:0,z:0});
+   scene.add(escenario2);
+
+   escenario2.position.set(15, 0, 50);
+   escenario2.scale.set(4,4,4);
+
+   escenario2.receiveShadow= true;
+//________________camino individual cafe horizontal 6______________________
+   var escenario2= cafe({x:0,y:0,z:0});
+   scene.add(escenario2);
+
+   escenario2.position.set(15, 0, 180);
+   escenario2.scale.set(4,4,4);
+
+   escenario2.receiveShadow= true;
+
+   //________________camino individual cafe horizontal 7______________________
+   var escenario2= cafe({x:0,y:0,z:0});
+   scene.add(escenario2);
+
+   escenario2.position.set(210, 0, 180);
+   escenario2.scale.set(4,4,4);
+
+   escenario2.receiveShadow= true;
+
+   //________________camino individual cafe horizontal 7______________________
+   var escenario2= cafe({x:0,y:0,z:0});
+   scene.add(escenario2);
+
+   escenario2.position.set(-210, 0, 180);
+   escenario2.scale.set(4,4,4);
+
+   escenario2.receiveShadow= true;
+
+   //________________ luna y cielo ______________________
+   var escenario4= luna({x:0,y:0,z:0});
+   scene.add(escenario4);
+
+   escenario4.position.set(0, 0, 0)
+   escenario4.scale.set(4,4,4);
+
+   escenario4.receiveShadow= true;
+
+   //________________trineo______________________
+   var escenario5= trineo({x:0,y:0,z:0});
+   scene.add(escenario5);
+
+   escenario5.position.set(-150,250,0)
+   escenario5.scale.set(4, 4, 4);
+   escenario5.rotation.set(0, 0, 0.385);
+   escenario5.receiveShadow= true;
+
+   //________________enganche para reno______________________
+   var escenario6= enganche({x:0,y:0,z:0});
+   scene.add(escenario6);
+
+   escenario6.position.set(-150,250,0)
+   escenario6.scale.set(4, 4, 4);
+   escenario6.rotation.set(0, 0, 0.385);
+   escenario6.receiveShadow= true;
+
+   //________________reno______________________
+   var escenario7= reno({x:0,y:0,z:0});
+   scene.add(escenario7);
+
+   escenario7.position.set(-10,298,0)
+   escenario7.scale.set(5.5, 5.5, 5.5);
+   escenario7.rotation.set(0, 0, 0.385);
+   escenario7.receiveShadow= true;
+
+   //________________reno 2______________________
+   var escenario7= reno({x:0,y:0,z:0});
+   scene.add(escenario7);
+
+   escenario7.position.set(-24, 287, 12)
+   escenario7.scale.set(5, 5, 5);
+   escenario7.rotation.set(0, 0, 0.385);
+   escenario7.receiveShadow= true;
+  
+   //________________reno 3______________________
+   var escenario7= reno({x:0,y:0,z:0});
+   scene.add(escenario7);
+
+   escenario7.position.set(-24, 287, -12)
+   escenario7.scale.set(5, 5, 5);
+   escenario7.rotation.set(0, 0, 0.385);
+   escenario7.receiveShadow= true;
+
+   //________________Santa______________________
+   var escenario8= santa({x:0,y:0,z:0});
+   scene.add(escenario8);
+
+   escenario8.position.set(-140, 230, -10)
+   escenario8.scale.set(4, 4, 4);
+   escenario8.rotation.set(0, 0, 0.385);
+   escenario8.receiveShadow= true;
+
+  
+
+  /* //________________arbol______________________
+   var escenario9= arbol({x:0,y:0,z:0});
+   scene.add(escenario9);
+
+   escenario9.position.set(0,28, 0)
+   escenario9.scale.set(7, 7, 7);
+
+   escenario9.receiveShadow= true;
+*/
+
+//________________caja de regalo 1______________________
+ 
+   var escenario10= caja({x:0,y:0,z:0});
+   scene.add(escenario10);
+
+   escenario10.position.set(20, -36, 0);
+   escenario10.scale.set(1.5, 1.5, 1.5);
+
+   escenario10.receiveShadow= true;
+
+   
+//________________caja de regalo 2______________________
+ 
+   var escenario10= caja({x:0,y:0,z:0});
+   scene.add(escenario10);
+
+   escenario10.position.set(-20, -36, 0);
+   escenario10.scale.set(1.5, 1.5, 1.5);
+
+   escenario10.receiveShadow= true;
+
+
+//________________esfera_2_0 ______________________
+ 
+   var escenario11= esfera2({x:0,y:0,z:0});
+   scene.add(escenario11);
+
+   escenario11.position.set(26, 32, 0);
+   escenario11.scale.set(1.5, 1.5, 1.5);
+
+   escenario11.receiveShadow= true;
+
+//________________esfera_2_1 ______________________
+ 
+   var escenario11= esfera2({x:0,y:0,z:0});
+   scene.add(escenario11);
+
+   escenario11.position.set(26, 4, 10);
+   escenario11.scale.set(1.5, 1.5, 1.5);
+
+   escenario11.receiveShadow= true;
+
+   //________________esfera_2_2 ______________________
+ 
+   var escenario11= esfera2({x:0,y:0,z:0});
+   scene.add(escenario11);
+
+   escenario11.position.set(0, 4, 35);
+   escenario11.scale.set(1.5, 1.5, 1.5);
+
+   escenario11.receiveShadow= true;
+
+    //________________esfera_2_3 ______________________
+ 
+   var escenario11= esfera2({x:0,y:0,z:0});
+   scene.add(escenario11);
+
+   escenario11.position.set(-26, 4, 10);
+   escenario11.scale.set(1.5, 1.5, 1.5);
+
+   escenario11.receiveShadow= true;
+
+   //________________esfera_2_4 ______________________
+ 
+   var escenario11= esfera2({x:0,y:0,z:0});
+   scene.add(escenario11);
+
+   escenario11.position.set(0, 4, -35);
+   escenario11.scale.set(1.5, 1.5, 1.5);
+
+   escenario11.receiveShadow= true;
+
+   //________________esfera_2_5 ______________________
+ 
+   var escenario11= esfera2({x:0,y:0,z:0});
+   scene.add(escenario11);
+
+   escenario11.position.set(-26, 32, 0);
+   escenario11.scale.set(1.5, 1.5, 1.5);
+
+   escenario11.receiveShadow= true;
+
+   //________________esfera_2_6 ______________________
+ 
+   var escenario11= esfera2({x:0,y:0,z:0});
+   scene.add(escenario11);
+
+   escenario11.position.set(0, 51, 25);
+   escenario11.scale.set(1.5, 1.5, 1.5);
+
+   escenario11.receiveShadow= true;
+
+   //________________esfera_2_7 ______________________
+ 
+   var escenario11= esfera2({x:0,y:0,z:0});
+   scene.add(escenario11);
+
+   escenario11.position.set(0, 51, -25);
+   escenario11.scale.set(1.5, 1.5, 1.5);
+
+   escenario11.receiveShadow= true;
+
+
+   //________________arbol 2______________________
+   var escenario12= arbol2({x:0,y:0,z:0});
+   scene.add(escenario12);
+
+   escenario12.position.set(0,0, 0)
+   escenario12.scale.set(20, 20, 20);
+
+   escenario12.receiveShadow= true;
+
+   //________________estrella______________________
+   var escenario13= estrella({x:0,y:0,z:0});
+   scene.add(escenario13);
+
+   escenario13.position.set(0, 120, 0)
+   escenario13.scale.set(2, 2, 2);
+
+   escenario13.receiveShadow= true;
+
+   //________________oso______________________
+   var escenario14= oso({x:0,y:0,z:0});
+   scene.add(escenario14);
+
+   escenario14.position.set(-50, 0, 0);
+   escenario14.scale.set(0.4, 0.4, 0.4);
+
+   escenario14.receiveShadow= true;
+
+  //________________pelota______________________
+   var escenario15= esfera({x:0,y:0,z:0});
+   scene.add(escenario15);
+
+   escenario15.position.set(-35, 7, 17);
+   escenario15.scale.set(3,3,3);
+
+   escenario15.receiveShadow= true;
+
+   //________________banca______________________
+   var escenario16= banca({x:0,y:0,z:0});
+   scene.add(escenario16);
+
+   escenario16.position.set(-290,0,100);
+   escenario16.scale.set(3,3,3);
+
+   escenario16.receiveShadow= true;
+
+   //________________banca 2______________________
+   var escenario16= banca({x:0,y:0,z:0});
+   scene.add(escenario16);
+
+   escenario16.position.set(290,0,100);
+   escenario16.scale.set(3,3,3);
+
+   escenario16.receiveShadow= true;
+
+   //________________tren______________________
+   var escenario17= tren({x:0,y:0,z:0});
+   scene.add(escenario17);
+
+   escenario17.position.set(-190, 0, 180);
+   escenario17.scale.set(4,4,4);
+
+   escenario17.receiveShadow= true;
+
+   //________________gorro navideño_____________________
+   var escenario18= gorro({x:0,y:0,z:0});
+   scene.add(escenario18);
+
+   escenario18.position.set(-50, 27, 0);
+   escenario18.scale.set(2,2,2);
+
+   escenario18.receiveShadow= true;
+
+   //________________faro_ 1 _____________________
+   var escenario19= faro({x:0,y:0,z:0});
+   scene.add(escenario19);
+
+   escenario19.position.set(-90,0,120)
+   escenario19.scale.set(6.5, 6.5, 6.5);
+
+   escenario19.receiveShadow= true;
+
+   //________________faro_ 2 _____________________
+   var escenario19= faro({x:0,y:0,z:0});
+   scene.add(escenario19);
+
+   escenario19.position.set(90,0,120)
+   escenario19.scale.set(6.5, 6.5, 6.5);
+
+   escenario19.receiveShadow= true;
+
+   //________________cascanueces 1 _____________________
+   var escenario20= cascanueces({x:0,y:0,z:0});
+   scene.add(escenario20);
+
+   escenario20.position.set(0,-14,310)
+   escenario20.scale.set(2, 2, 2);
+
+   escenario20.receiveShadow= true;
+
+   //________________ casas ______________________
+   var escenario21= casas({x:0,y:0,z:0});
+   scene.add(escenario21);
+
+   escenario21.position.set(0, 0, 0)
+   escenario21.scale.set(10, 10, 10);
+
+   escenario21.receiveShadow= true;
+
+   //________________ arboles ______________________
+   var escenario22= arboles({x:0,y:0,z:0});
+   scene.add(escenario22);
+
+   escenario22.position.set(0, 0, 0)
+   escenario22.scale.set(10,10, 10);
+
+   escenario22.receiveShadow= true;
+
+   //________________ casa de Jengibre 1 ______________________
+   var escenario23= gengibre({x:0,y:0,z:0});
+   scene.add(escenario23);
+
+   escenario23.position.set(260, 0, 280)
+   escenario23.scale.set(8, 8, 8);
+
+   escenario23.receiveShadow= true;
+
+   //________________ casa de Jengibre 2 ______________________
+   var escenario23= gengibre({x:0,y:0,z:0});
+   scene.add(escenario23);
+
+   escenario23.position.set(130, 0, 280)
+   escenario23.scale.set(8, 8, 8);
+
+   escenario23.receiveShadow= true;
+
+   //________________ casa de Jengibre 3 ______________________
+   var escenario23= gengibre({x:0,y:0,z:0});
+   scene.add(escenario23);
+
+   escenario23.position.set(-130, 0, 280)
+   escenario23.scale.set(8, 8, 8);
+
+   escenario23.receiveShadow= true;
+
+    //________________ casa de Jengibre 4 ______________________
+   var escenario23= gengibre({x:0,y:0,z:0});
+   scene.add(escenario23);
+
+   escenario23.position.set(-260, 0, 280)
+   escenario23.scale.set(8, 8, 8);
+
+   escenario23.receiveShadow= true;
+
+   //________________ casa de Jengibre 5 ______________________
+   var escenario23= gengibre({x:0,y:0,z:0});
+   scene.add(escenario23);
+
+   escenario23.position.set(-260, 0, -280)
+   escenario23.scale.set(8, 8, 8);
+
+   escenario23.receiveShadow= true;
+
+   //________________ muñeco de nieve______________________
+   var escenario24= muneco({x:0,y:0,z:0});
+   scene.add(escenario24);
+
+   escenario24.position.set(-250, 0,100)
+   escenario24.scale.set(8, 8, 8);
+
+   escenario24.receiveShadow= true; 
+
+   
+   //________________ duende______________________
+   var escenario25= duende({x:0,y:0,z:0});
+   scene.add(escenario25);
+
+   escenario25.position.set(265, -37,100)
+   escenario25.scale.set(4, 4, 4);
+
+   escenario25.receiveShadow= true; 
+
+   
+
+   //________________ casa 2______________________
+   var escenario26= casaa({x:0,y:0,z:0});
+   scene.add(escenario26);
+
+   escenario26.position.set(182, 22, -175)
+   escenario26.scale.set(4, 4, 4);
+
+   escenario26.receiveShadow= true; 
+
+   //________________ casa 2_2 _____________________
+   var escenario26= casaa({x:0,y:0,z:0});
+   scene.add(escenario26);
+
+   escenario26.position.set(-182, 22, -175)
+   escenario26.scale.set(4, 4, 4);
+
+   escenario26.receiveShadow= true; 
+   
+  
+  
+
+//🎰🎰Rendering y animación
+    function render (){ 
+renderer.render(scene, camera); 
+requestAnimationFrame(render); 
+} 
+renderer.setAnimationLoop( render ); 
+</script>
+</body>
+</html>
